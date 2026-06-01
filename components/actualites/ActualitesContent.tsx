@@ -13,7 +13,7 @@ export default function ActualitesContent() {
       <div className="mb-6 border-b border-gray-100 pb-4">
         <h2 className="text-2xl font-bold text-gray-900">À la une</h2>
         <p className="text-gray-500 text-sm mt-1">
-          Explorez les événements et projets par catégorie
+          Explorez les événements et projets par catégories
         </p>
       </div>
 
