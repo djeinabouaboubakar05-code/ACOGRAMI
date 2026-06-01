@@ -1,0 +1,88 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+
+// Table des utilisateurs
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String   // Le mot de passe sera hashé
+  nom       String
+  prenom    String
+  role      String   @default("MEMBRE")
+  estValide Boolean  @default(false) // false = demande en attente de validation
+  createdAt DateTime @default(now())
+}
+
+// Table des actualités
+model Actualite {
+  id        String   @id @default(cuid())
+  titre     String
+  contenu   String
+  image     String?  // Lien vers l'image (optionnel)
+  auteurId  String
+  // Relation avec l'utilisateur (à décommenter plus tard)
+  // auteur    User     @relation(fields: [auteurId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+// Table des demandes d'adhésion
+model DemandeAdhesion {
+  id        String   @id @default(cuid())
+  email     String
+  nom       String
+  prenom    String
+  village   String   // Nom du village d'origine
+  statut    String   @default("EN_ATTENTE") // EN_ATTENTE, VALIDEE, REJETEE
+  createdAt DateTime @default(now())
+}
+
+// Table des messages de contact
+model ContactMessage {
+  id        String   @id @default(cuid())
+  nom       String
+  email     String
+  message   String
+  lu        Boolean  @default(false) // false = non lu par l'admin
+  createdAt DateTime @default(now())
+}
+
+
+
+// Table des evenements
+model Evenement {
+  id          String   @id @default(cuid())
+  titre       String
+  description String
+  date        DateTime
+  lieu        String
+  image       String?
+  createdAt   DateTime @default(now())
+}
+
+// Table des projets
+model Projet {
+  id          String   @id @default(cuid())
+  titre       String
+  description String
+  statut      String   @default("EN_ATTENTE") // EN_ATTENTE, VALIDE, REJETE
+  image       String?
+  soumisPar   String
+  createdAt   DateTime @default(now())
+}
+
+// Table des galeries
+model Galerie {
+  id        String   @id @default(cuid())
+  titre     String?
+  image     String
+  createdAt DateTime @default(now())
+}
